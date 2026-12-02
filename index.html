@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -5,8 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="예술과 AI가 만나는 마음 회복의 경험, 아르떼숨">
   <title>ArteSUM - Atelier</title>
+
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     html {
       scroll-behavior: smooth;
@@ -49,7 +53,7 @@
       opacity: 1;
     }
 
-    /* 첫 번째 상단 이미지의 버튼 클릭 영역 */
+    /* 상단 버튼 클릭 영역 */
     .hero-hotspots {
       position: absolute;
       inset: 0;
@@ -75,13 +79,13 @@
       cursor: pointer;
     }
 
-    /* TOP 1의 '문의하기' 버튼 */
+    /* TOP 1 문의하기 */
     .inquiry-hotspot {
       left: 35.7%;
       width: 12%;
     }
 
-    /* TOP 1의 '서비스 둘러보기' 버튼 */
+    /* TOP 1 서비스 둘러보기 */
     .service-hotspot {
       left: 50.1%;
       width: 17%;
@@ -108,7 +112,7 @@
       scroll-margin-top: 0;
     }
 
-    /* 도입 문의 영역으로 이동할 스크롤 기준점 */
+    /* 도입 문의 영역 이동 기준점 */
     #contactSection {
       position: absolute;
       top: 87%;
@@ -118,15 +122,15 @@
       scroll-margin-top: 16px;
     }
 
-    /* 메인 바디 이미지에 인쇄된 소식 7개 행의 투명 링크 영역 */
+    /* 소식 기사 8개 행 클릭 영역 */
     .news-links {
       position: absolute;
       top: 74.1%;
       left: 10.5%;
       width: 82%;
-      height: 4.8%;
+      height: 5.5%;
       display: grid;
-      grid-template-rows: repeat(7, 1fr);
+      grid-template-rows: repeat(8, 1fr);
       z-index: 5;
     }
 
@@ -152,102 +156,170 @@
     }
   </style>
 </head>
+
 <body>
   <main class="container">
-    <section class="slideshow" id="slideshow" aria-label="아르떼숨 메인 이미지">
-      <img src="new-top1.png" class="active" alt="예술과 AI가 만나는 아르떼숨 메인 이미지">
-      <img src="new-top2.png" alt="아르떼숨 서비스 소개 이미지">
 
-      <!-- 첫 번째 이미지에서만 문의하기와 서비스 둘러보기 버튼 클릭 가능 -->
+    <!-- 상단 이미지 -->
+    <section
+      class="slideshow"
+      id="slideshow"
+      aria-label="아르떼숨 메인 이미지"
+    >
+
+      <img
+        src="new-top1.png"
+        class="active"
+        alt="예술과 AI가 만나는 아르떼숨 메인 이미지"
+      >
+
+      <img
+        src="new-top2.png"
+        alt="아르떼숨 서비스 소개 이미지"
+      >
+
+      <!-- 첫 번째 이미지에서만 버튼 활성화 -->
       <div class="hero-hotspots" id="heroHotspots">
+
+        <!-- 문의하기: 메인 바디 하단 도입 문의로 이동 -->
         <a
           class="hero-hotspot inquiry-hotspot"
           href="#contactSection"
           aria-label="도입 문의하기"
         ></a>
+
+        <!-- 서비스 둘러보기: 메인 바디 시작 부분으로 이동 -->
         <a
           class="hero-hotspot service-hotspot"
           href="#mainContent"
           aria-label="서비스 둘러보기"
         ></a>
+
       </div>
     </section>
 
-    <section class="body-stage" id="mainContent" aria-label="아르떼숨 서비스 안내">
+
+    <!-- 메인 바디 이미지 -->
+    <section
+      class="body-stage"
+      id="mainContent"
+      aria-label="아르떼숨 서비스 안내"
+    >
+
       <img
         src="new-main-body.png"
         alt="아르떼숨 서비스 소개, 도입 사례, 소식 및 문의 안내"
         class="body-img"
       >
 
-      <!-- 도입 문의 영역의 스크롤 이동 기준점 -->
-      <div id="contactSection" aria-hidden="true"></div>
+      <!-- 도입 문의 영역 스크롤 기준점 -->
+      <div
+        id="contactSection"
+        aria-hidden="true"
+      ></div>
 
-      <!-- 소식 영역의 기사 행별 클릭 링크: 신규 2건 + 기존 5건 -->
-      <nav class="news-links" aria-label="아르떼숨 관련 보도자료">
+
+      <!-- 소식 기사 클릭 영역 -->
+      <nav
+        class="news-links"
+        aria-label="아르떼숨 관련 보도자료"
+      >
+
+        <!-- 1. 2026.12.2 충청투데이 신규 기사 -->
         <a
           href="https://www.cctoday.co.kr/news/articleView.html?idxno=2241347"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="2026년 12월 2일 충청투데이 신규 기사"
+          aria-label="2026년 12월 2일 충청투데이 기사"
         ></a>
+
+        <!-- 2. 2026.12.2 더팩트 신규 기사 -->
         <a
           href="https://news.tf.co.kr/read/releasecopy/2395841.htm"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="2026년 12월 2일 더팩트 기사"
         ></a>
+
+        <!-- 3. 2026.11.18 굿모닝충청 -->
         <a
           href="https://www.goodmorningcc.com/news/articleView.html?idxno=456053"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="굿모닝충청 AI·디지털 기업인의 날 기사"
+          aria-label="2026년 11월 18일 굿모닝충청 기사"
         ></a>
+
+        <!-- 4. 2026.10.13 대전대성여고 실증 운영 시작: 링크 없음 -->
+        <a
+          aria-label="2026년 10월 13일 대전대성여고 아뜰리에 큐브 실증 운영 시작"
+        ></a>
+
+        <!-- 5. 2026.10.4 충청투데이 -->
         <a
           href="https://www.cctoday.co.kr/news/articleView.html?idxno=2237778"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="충청투데이 AI 기술 만난 DKAF 기사"
+          aria-label="2026년 10월 4일 충청투데이 기사"
         ></a>
+
+        <!-- 6. 2026.9.29 충청투데이 -->
         <a
           href="https://www.cctoday.co.kr/news/articleView.html?idxno=2237460"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="충청투데이 아르떼숨 DKAF 첫선 기사"
+          aria-label="2026년 9월 29일 충청투데이 기사"
         ></a>
+
+        <!-- 7. 2026.5.27 위프뉴스 -->
         <a
           href="http://www.wip-news.com/news/articleView.html?idxno=31188"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="위프뉴스 명화와 AI로 마음을 치유하는 아르떼숨 기사"
+          aria-label="2026년 5월 27일 위프뉴스 기사"
         ></a>
+
+        <!-- 8. 2026.4.17 충청투데이 -->
         <a
           href="https://www.cctoday.co.kr/news/articleView.html?idxno=2228773"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="충청투데이 아르떼숨 업무협약 기사"
+          aria-label="2026년 4월 17일 충청투데이 기사"
         ></a>
+
       </nav>
     </section>
+
   </main>
+
 
   <script>
     // 상단 이미지 자동 슬라이드: 5초 간격
     const slides = document.querySelectorAll('#slideshow > img');
     const heroHotspots = document.getElementById('heroHotspots');
+
     let currentSlide = 0;
 
     function showNextSlide() {
+
       slides[currentSlide].classList.remove('active');
+
       currentSlide = (currentSlide + 1) % slides.length;
+
       slides[currentSlide].classList.add('active');
 
       // 첫 번째 이미지가 보일 때만 버튼 클릭 영역 활성화
-      heroHotspots.classList.toggle('is-active', currentSlide === 0);
+      heroHotspots.classList.toggle(
+        'is-active',
+        currentSlide === 0
+      );
     }
 
+    // 최초 페이지 로딩 시 버튼 활성화
     heroHotspots.classList.add('is-active');
+
+    // 5초마다 이미지 변경
     window.setInterval(showNextSlide, 5000);
+
   </script>
 </body>
 </html>
