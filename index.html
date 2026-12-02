@@ -122,21 +122,30 @@
       scroll-margin-top: 16px;
     }
 
-    /* 소식 기사 8개 행 클릭 영역 */
+    /* 소식 기사 8개 클릭 영역 */
     .news-links {
       position: absolute;
-      top: 74.1%;
+
+      /* 실제 이미지의 첫 번째 기사 행 위치 */
+      top: 75.8%;
+
       left: 10.5%;
       width: 82%;
-      height: 5.5%;
+
+      /* 실제 이미지의 마지막 기사 행까지 */
+      height: 5.3%;
+
       display: grid;
       grid-template-rows: repeat(8, 1fr);
+
       z-index: 5;
     }
 
     .news-links a {
       display: block;
       min-width: 0;
+      width: 100%;
+      height: 100%;
       background: transparent;
       text-decoration: none;
       cursor: pointer;
@@ -158,9 +167,10 @@
 </head>
 
 <body>
+
   <main class="container">
 
-    <!-- 상단 이미지 -->
+    <!-- 상단 이미지 슬라이드 -->
     <section
       class="slideshow"
       id="slideshow"
@@ -178,17 +188,17 @@
         alt="아르떼숨 서비스 소개 이미지"
       >
 
-      <!-- 첫 번째 이미지에서만 버튼 활성화 -->
+      <!-- 첫 번째 상단 이미지 버튼 -->
       <div class="hero-hotspots" id="heroHotspots">
 
-        <!-- 문의하기: 메인 바디 하단 도입 문의로 이동 -->
+        <!-- 문의하기 -->
         <a
           class="hero-hotspot inquiry-hotspot"
           href="#contactSection"
           aria-label="도입 문의하기"
         ></a>
 
-        <!-- 서비스 둘러보기: 메인 바디 시작 부분으로 이동 -->
+        <!-- 서비스 둘러보기 -->
         <a
           class="hero-hotspot service-hotspot"
           href="#mainContent"
@@ -212,20 +222,20 @@
         class="body-img"
       >
 
-      <!-- 도입 문의 영역 스크롤 기준점 -->
+      <!-- 도입 문의 이동 기준점 -->
       <div
         id="contactSection"
         aria-hidden="true"
       ></div>
 
 
-      <!-- 소식 기사 클릭 영역 -->
+      <!-- 소식 기사별 링크 -->
       <nav
         class="news-links"
         aria-label="아르떼숨 관련 보도자료"
       >
 
-        <!-- 1. 2026.12.2 충청투데이 신규 기사 -->
+        <!-- 1. 2026.12.2 충청투데이 -->
         <a
           href="https://www.cctoday.co.kr/news/articleView.html?idxno=2241347"
           target="_blank"
@@ -233,7 +243,7 @@
           aria-label="2026년 12월 2일 충청투데이 기사"
         ></a>
 
-        <!-- 2. 2026.12.2 더팩트 신규 기사 -->
+        <!-- 2. 2026.12.2 더팩트 -->
         <a
           href="https://news.tf.co.kr/read/releasecopy/2395841.htm"
           target="_blank"
@@ -287,6 +297,7 @@
         ></a>
 
       </nav>
+
     </section>
 
   </main>
@@ -294,8 +305,14 @@
 
   <script>
     // 상단 이미지 자동 슬라이드: 5초 간격
-    const slides = document.querySelectorAll('#slideshow > img');
-    const heroHotspots = document.getElementById('heroHotspots');
+
+    const slides = document.querySelectorAll(
+      '#slideshow > img'
+    );
+
+    const heroHotspots = document.getElementById(
+      'heroHotspots'
+    );
 
     let currentSlide = 0;
 
@@ -303,23 +320,25 @@
 
       slides[currentSlide].classList.remove('active');
 
-      currentSlide = (currentSlide + 1) % slides.length;
+      currentSlide =
+        (currentSlide + 1) % slides.length;
 
       slides[currentSlide].classList.add('active');
 
-      // 첫 번째 이미지가 보일 때만 버튼 클릭 영역 활성화
+      // 첫 번째 이미지에서만 버튼 활성화
       heroHotspots.classList.toggle(
         'is-active',
         currentSlide === 0
       );
     }
 
-    // 최초 페이지 로딩 시 버튼 활성화
+    // 처음 로딩 시 버튼 활성화
     heroHotspots.classList.add('is-active');
 
-    // 5초마다 이미지 변경
+    // 5초마다 슬라이드 변경
     window.setInterval(showNextSlide, 5000);
 
   </script>
+
 </body>
 </html>
