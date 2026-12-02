@@ -7,7 +7,11 @@
   <title>ArteSUM - Atelier</title>
   <style>
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
       padding: 0;
@@ -16,28 +20,36 @@
       font-family: Arial, "Noto Sans KR", sans-serif;
     }
 
-    .container { width: 100%; margin: 0 auto; }
+    .container {
+      width: 100%;
+      margin: 0 auto;
+    }
 
-    /* 상단 슬라이드 */
+    /* 상단 이미지 슬라이드 */
     .slideshow {
       position: relative;
       width: 100%;
       line-height: 0;
     }
+
     .slideshow > img {
       display: block;
       width: 100%;
       height: auto;
     }
+
     .slideshow > img:not(:first-child) {
       position: absolute;
       inset: 0;
       opacity: 0;
       transition: opacity 1.5s ease-in-out;
     }
-    .slideshow > img.active { opacity: 1; }
 
-    /* 첫 번째 상단 이미지의 '서비스 둘러보기' 버튼만 클릭 가능 */
+    .slideshow > img.active {
+      opacity: 1;
+    }
+
+    /* 첫 번째 상단 이미지의 버튼 클릭 영역 */
     .hero-hotspots {
       position: absolute;
       inset: 0;
@@ -46,50 +58,78 @@
       pointer-events: none;
       transition: opacity .2s ease;
     }
+
     .hero-hotspots.is-active {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
     }
-    .service-hotspot {
+
+    .hero-hotspot {
       position: absolute;
       top: 37.5%;
-      left: 50.1%;
-      width: 17%;
       height: 3.8%;
       display: block;
       border-radius: 999px;
       background: transparent;
       cursor: pointer;
     }
-    .service-hotspot:focus-visible {
+
+    /* TOP 1의 '문의하기' 버튼 */
+    .inquiry-hotspot {
+      left: 35.7%;
+      width: 12%;
+    }
+
+    /* TOP 1의 '서비스 둘러보기' 버튼 */
+    .service-hotspot {
+      left: 50.1%;
+      width: 17%;
+    }
+
+    .hero-hotspot:focus-visible {
       outline: 2px solid #fff;
       outline-offset: 3px;
     }
 
-    /* 본문 이미지 */
+    /* 메인 바디 이미지 */
     .body-stage {
       position: relative;
       width: 100%;
     }
+
     .body-img {
       display: block;
       width: 100%;
       height: auto;
     }
-    #mainContent { scroll-margin-top: 0; }
 
-    /* 이미지에 인쇄된 소식 6개 행 위에 투명한 링크 영역 배치 */
+    #mainContent {
+      scroll-margin-top: 0;
+    }
+
+    /* 도입 문의 영역으로 이동할 스크롤 기준점 */
+    #contactSection {
+      position: absolute;
+      top: 87%;
+      left: 0;
+      width: 1px;
+      height: 1px;
+      scroll-margin-top: 16px;
+    }
+
+    /* 메인 바디 이미지에 인쇄된 소식 7개 행의 투명 링크 영역 */
     .news-links {
       position: absolute;
       top: 74.1%;
       left: 10.5%;
       width: 82%;
-      height: 4.3%;
+      height: 4.8%;
       display: grid;
-      grid-template-rows: repeat(6, 1fr);
+      grid-template-rows: repeat(7, 1fr);
       z-index: 5;
     }
+
     .news-links a {
       display: block;
       min-width: 0;
@@ -97,6 +137,7 @@
       text-decoration: none;
       cursor: pointer;
     }
+
     .news-links a:focus-visible {
       outline: 2px solid #927b68;
       outline-offset: -2px;
@@ -104,7 +145,10 @@
     }
 
     @media (max-width: 600px) {
-      .news-links { left: 10.5%; width: 82%; }
+      .news-links {
+        left: 10.5%;
+        width: 82%;
+      }
     }
   </style>
 </head>
@@ -114,25 +158,75 @@
       <img src="new-top1.png" class="active" alt="예술과 AI가 만나는 아르떼숨 메인 이미지">
       <img src="new-top2.png" alt="아르떼숨 서비스 소개 이미지">
 
-      <!-- 도입 문의하기는 이미지 그대로 두고 별도 클릭 기능을 연결하지 않음 -->
-      <!-- 서비스 둘러보기 버튼에만 본문 상단 이동 기능 연결 -->
+      <!-- 첫 번째 이미지에서만 문의하기와 서비스 둘러보기 버튼 클릭 가능 -->
       <div class="hero-hotspots" id="heroHotspots">
-        <a class="service-hotspot" href="#mainContent" aria-label="서비스 둘러보기"></a>
+        <a
+          class="hero-hotspot inquiry-hotspot"
+          href="#contactSection"
+          aria-label="도입 문의하기"
+        ></a>
+        <a
+          class="hero-hotspot service-hotspot"
+          href="#mainContent"
+          aria-label="서비스 둘러보기"
+        ></a>
       </div>
     </section>
 
     <section class="body-stage" id="mainContent" aria-label="아르떼숨 서비스 안내">
-      <img src="new-main-body.png" alt="아르떼숨 서비스 소개, 도입 사례, 소식 및 문의 안내" class="body-img">
+      <img
+        src="new-main-body.png"
+        alt="아르떼숨 서비스 소개, 도입 사례, 소식 및 문의 안내"
+        class="body-img"
+      >
 
-      <!-- 본문 이미지에 보이는 소식 목록의 각 행을 클릭하면 관련 기사로 이동 -->
-      <!-- 이미지에는 6개 행이 있으므로, URL을 전달받은 5개 행만 연결하고 2번째 행은 비워 둠 -->
+      <!-- 도입 문의 영역의 스크롤 이동 기준점 -->
+      <div id="contactSection" aria-hidden="true"></div>
+
+      <!-- 소식 영역의 기사 행별 클릭 링크: 신규 2건 + 기존 5건 -->
       <nav class="news-links" aria-label="아르떼숨 관련 보도자료">
-        <a href="https://www.goodmorningcc.com/news/articleView.html?idxno=456053" target="_blank" rel="noopener noreferrer" aria-label="2026년 11월 18일 굿모닝충청 기사"></a>
-        <span aria-hidden="true"></span>
-        <a href="https://www.cctoday.co.kr/news/articleView.html?idxno=2237778" target="_blank" rel="noopener noreferrer" aria-label="2026년 10월 4일 충청투데이 기사"></a>
-        <a href="https://www.cctoday.co.kr/news/articleView.html?idxno=2237460" target="_blank" rel="noopener noreferrer" aria-label="2026년 9월 29일 충청투데이 기사"></a>
-        <a href="http://www.wip-news.com/news/articleView.html?idxno=31188" target="_blank" rel="noopener noreferrer" aria-label="2026년 5월 27일 위프뉴스 기사"></a>
-        <a href="https://www.cctoday.co.kr/news/articleView.html?idxno=2228773" target="_blank" rel="noopener noreferrer" aria-label="2026년 4월 17일 충청투데이 기사"></a>
+        <a
+          href="https://www.cctoday.co.kr/news/articleView.html?idxno=2241347"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="2026년 12월 2일 충청투데이 신규 기사"
+        ></a>
+        <a
+          href="https://news.tf.co.kr/read/releasecopy/2395841.htm"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="2026년 12월 2일 더팩트 기사"
+        ></a>
+        <a
+          href="https://www.goodmorningcc.com/news/articleView.html?idxno=456053"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="굿모닝충청 AI·디지털 기업인의 날 기사"
+        ></a>
+        <a
+          href="https://www.cctoday.co.kr/news/articleView.html?idxno=2237778"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="충청투데이 AI 기술 만난 DKAF 기사"
+        ></a>
+        <a
+          href="https://www.cctoday.co.kr/news/articleView.html?idxno=2237460"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="충청투데이 아르떼숨 DKAF 첫선 기사"
+        ></a>
+        <a
+          href="http://www.wip-news.com/news/articleView.html?idxno=31188"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="위프뉴스 명화와 AI로 마음을 치유하는 아르떼숨 기사"
+        ></a>
+        <a
+          href="https://www.cctoday.co.kr/news/articleView.html?idxno=2228773"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="충청투데이 아르떼숨 업무협약 기사"
+        ></a>
       </nav>
     </section>
   </main>
@@ -147,7 +241,8 @@
       slides[currentSlide].classList.remove('active');
       currentSlide = (currentSlide + 1) % slides.length;
       slides[currentSlide].classList.add('active');
-      // 첫 번째 이미지가 보일 때만 서비스 둘러보기 클릭 영역 활성화
+
+      // 첫 번째 이미지가 보일 때만 버튼 클릭 영역 활성화
       heroHotspots.classList.toggle('is-active', currentSlide === 0);
     }
 
